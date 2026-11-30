@@ -1,0 +1,347 @@
+views:
+  - title: Home
+    path: home
+    icon: mdi:home-variant
+    theme: Home Hub Midnight
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Welcome home
+            heading_style: title
+          - type: custom:mushroom-chips-card
+            alignment: start
+            chips:
+              - type: weather
+                entity: weather.forecast_homeassistant
+                show_conditions: true
+                show_temperature: true
+              - type: entity
+                entity: binary_sensor.internet
+                name: Internet
+                icon_color: green
+                content_info: name
+              - type: entity
+                entity: sensor.foxess_bat_soc
+                name: Battery
+                icon_color: amber
+                content_info: state
+          - type: weather-forecast
+            entity: weather.forecast_homeassistant
+            name: Local forecast
+            show_current: true
+            show_forecast: true
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy right now
+            heading_style: subtitle
+          - type: tile
+            entity: sensor.foxess_solar_power
+            name: Solar output
+            icon: mdi:solar-power
+            color: amber
+          - type: tile
+            entity: sensor.foxess_load_power
+            name: Home demand
+            icon: mdi:home-lightning-bolt
+            color: blue
+          - type: tile
+            entity: sensor.foxess_meter2_power
+            name: Grid flow
+            icon: mdi:transmission-tower
+            color: cyan
+          - type: heading
+            heading: Lights
+            heading_style: subtitle
+          - type: tile
+            entity: light.garage_light
+            name: Garage
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.kogan_smart_led_magic_light
+            name: Kogan light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.artika_skyshade
+            name: Skyshade
+            features:
+              - type: light-brightness
+
+  - title: Controls
+    path: controls
+    icon: mdi:gesture-tap-button
+    theme: Home Hub Midnight
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lighting
+            heading_style: title
+          - type: tile
+            entity: light.garage_light
+            name: Garage light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.kogan_smart_led_magic_light
+            name: Kogan smart light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.artika_skyshade
+            name: Artika Skyshade
+            features:
+              - type: light-brightness
+      - type: grid
+        cards:
+          - type: heading
+            heading: Home devices
+            heading_style: title
+          - type: tile
+            entity: switch.water_heater_switch
+            name: Water heater
+            icon: mdi:water-boiler
+          - type: tile
+            entity: media_player.android_tv_3
+            name: Android TV
+            features:
+              - type: media-player-playback
+          - type: tile
+            entity: media_player.family_room_display
+            name: Family room display
+            features:
+              - type: media-player-playback
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lounge scenes
+            heading_style: title
+          - type: button
+            entity: scene.lounge_room_heater_on
+            name: Lounge heater on
+            icon: mdi:radiator
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              target:
+                entity_id: scene.lounge_room_heater_on
+          - type: button
+            entity: scene.lounge_aircon_on
+            name: Lounge air conditioning on
+            icon: mdi:air-conditioner
+            tap_action:
+              action: call-service
+              service: scene.turn_on
+              target:
+                entity_id: scene.lounge_aircon_on
+
+  - title: Energy
+    path: energy
+    icon: mdi:solar-power-variant
+    theme: Home Hub Midnight
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Live power
+            heading_style: title
+          - type: tile
+            entity: sensor.foxess_solar_power
+            name: Solar generation
+            icon: mdi:solar-power
+            color: amber
+          - type: tile
+            entity: sensor.foxess_load_power
+            name: Home demand
+            icon: mdi:home-lightning-bolt
+            color: blue
+          - type: tile
+            entity: sensor.foxess_meter2_power
+            name: Grid flow
+            icon: mdi:transmission-tower
+            color: cyan
+          - type: tile
+            entity: sensor.foxess_bat_soc
+            name: Battery charge
+            icon: mdi:battery
+            color: green
+          - type: tile
+            entity: sensor.foxess_bat_charge_power
+            name: Battery charging
+            icon: mdi:battery-arrow-up
+            color: green
+          - type: tile
+            entity: sensor.foxess_bat_discharge_power
+            name: Battery discharging
+            icon: mdi:battery-arrow-down
+            color: orange
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy today
+            heading_style: title
+          - type: tile
+            entity: sensor.gosungrow_getpslist_gosungrow_getpslist_gosungrow_today_energy
+            name: Solar generated
+            icon: mdi:solar-panel
+            color: amber
+          - type: tile
+            entity: sensor.foxess_load
+            name: Home consumption
+            icon: mdi:home-lightning-bolt
+          - type: tile
+            entity: sensor.foxess_grid_consumption
+            name: Grid import
+            icon: mdi:transmission-tower-import
+          - type: tile
+            entity: sensor.foxess_feedin
+            name: Grid export
+            icon: mdi:transmission-tower-export
+          - type: tile
+            entity: sensor.foxess_bat_charge
+            name: Battery charged
+            icon: mdi:battery-arrow-up
+          - type: tile
+            entity: sensor.foxess_bat_discharge
+            name: Battery discharged
+            icon: mdi:battery-arrow-down
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy prices
+            heading_style: title
+          - type: tile
+            entity: sensor.home_general_price
+            name: Import price
+            icon: mdi:cash-minus
+          - type: tile
+            entity: sensor.home_feed_in_price
+            name: Feed-in price
+            icon: mdi:cash-plus
+          - type: tile
+            entity: sensor.home_feed_in_forecast
+            name: Feed-in forecast
+            icon: mdi:weather-partly-cloudy
+      - type: grid
+        cards:
+          - type: heading
+            heading: Power over the last 24 hours
+            heading_style: title
+          - type: history-graph
+            hours_to_show: 24
+            refresh_interval: 60
+            entities:
+              - entity: sensor.foxess_solar_power
+                name: Solar
+              - entity: sensor.foxess_load_power
+                name: Home demand
+              - entity: sensor.foxess_meter2_power
+                name: Grid
+              - entity: sensor.foxess_bat_charge_power
+                name: Battery charging
+              - entity: sensor.foxess_bat_discharge_power
+                name: Battery discharging
+  - title: Cameras
+    path: cameras
+    icon: mdi:camera
+    theme: Home Hub Midnight
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Live cameras
+            heading_style: title
+          - type: picture-glance
+            title: Garage Front
+            camera_image: camera.alfresco
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Front Right
+            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_201
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Garage Back
+            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_101
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Right Side
+            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_301
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Backyard
+            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_601
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Alfresco
+            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_501
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Garage Cam
+            camera_image: camera.garage_cam
+            camera_view: auto
+            fit_mode: cover
+            entities:
+              - entity: camera.garage_cam
+            image_entity: person.admin
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Living Room Cam
+            camera_image: camera.living_room_cam
+            camera_view: auto
+            fit_mode: cover
+            entity: camera.living_room_cam
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none

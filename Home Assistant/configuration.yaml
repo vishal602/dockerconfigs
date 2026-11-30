@@ -1,0 +1,28 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/card-mod.js
+
+# Text-to-speech
+tts:
+  - platform: google_translate
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+additional_ca:
+  digicert_g1_root: digicert_g1.crt 
+
+lovelace:
+  dashboards:
+    home-hub:
+      mode: yaml
+      title: Home Hub
+      icon: mdi:home-analytics
+      show_in_sidebar: true
+      filename: home-hub.yaml
