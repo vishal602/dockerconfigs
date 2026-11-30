@@ -31,7 +31,7 @@ services:
       - dockhand_data:/app/data
       # - /var/lib/docker/volumes/dockhand_dockhand_data/_data:/app/data # ← Bind mount to existing volume data
     group_add:
-      - "991"  # This adds the docker group to the containe
+      - "991"  # This adds the docker group to the container
     depends_on:
       - postgres
     healthcheck:
