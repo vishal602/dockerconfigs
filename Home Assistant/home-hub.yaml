@@ -49,8 +49,8 @@ views:
             icon: mdi:home-lightning-bolt
             color: blue
           - type: tile
-            entity: sensor.foxess_meter2_power
-            name: Grid flow
+            entity: sensor.foxess_grid_consumption_power
+            name: Grid import
             icon: mdi:transmission-tower
             color: cyan
           - type: heading
@@ -150,6 +150,124 @@ views:
     max_columns: 3
     sections:
       - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: Live Power Flow
+            heading_style: title
+          - type: custom:gosungrow-energy-flow-card-v2
+            entities:
+              solar_power: sensor.foxess_solar_power
+              load_power: sensor.foxess_load_power
+              grid_power: sensor.foxess_grid_consumption_power
+              battery_power: sensor.foxess_inverter_bat_power
+              battery_soc: sensor.foxess_bat_soc
+              pv_to_grid_power: sensor.foxess_feedin_power
+            labels:
+              source_metric_grid_power: Grid import
+              source_metric_load_power: Home consumption
+              source_metric_pv_power: Solar generation
+              battery_status_unavailable: See battery status below
+            source_policy:
+              mapping_id: home-hub-foxess-live-flow
+              metrics:
+                grid_power:
+                  display_decision: normal
+                  entity_id: sensor.foxess_grid_consumption_power
+                  reason: Verified FoxESS grid-import power sensor
+                  selection_origin: manual
+                  verification: verified
+                load_power:
+                  display_decision: normal
+                  entity_id: sensor.foxess_load_power
+                  reason: Verified FoxESS home-load power sensor
+                  selection_origin: manual
+                  verification: verified
+                pv_power:
+                  display_decision: normal
+                  entity_id: sensor.foxess_solar_power
+                  reason: Verified FoxESS solar power sensor
+                  selection_origin: manual
+                  verification: verified
+                battery_power:
+                  display_decision: normal
+                  entity_id: sensor.foxess_inverter_bat_power
+                  reason: Verified signed FoxESS battery power sensor
+                  selection_origin: manual
+                  verification: verified
+                p13141:
+                  display_decision: normal
+                  entity_id: sensor.foxess_bat_soc
+                  reason: Verified FoxESS battery state-of-charge sensor
+                  selection_origin: manual
+                  verification: verified
+                pv_to_grid_power:
+                  display_decision: normal
+                  entity_id: sensor.foxess_feedin_power
+                  reason: Verified FoxESS feed-in power sensor
+                  selection_origin: manual
+                  verification: verified
+      - type: grid
+        cards:
+          - type: heading
+            heading: Battery status
+            heading_style: subtitle
+          - type: custom:mushroom-template-card
+            entity: sensor.foxess_inverter_bat_power
+            primary: >-
+              {% set charge = states('sensor.foxess_bat_charge_power') %}
+              {% set discharge = states('sensor.foxess_bat_discharge_power') %}
+              {% if not is_number(charge) or not is_number(discharge) %}
+                Battery data unavailable
+              {% elif charge | float > 0.01 and discharge | float > 0.01 %}
+                Conflicting battery flow readings
+              {% elif charge | float > 0.01 %}
+                Battery charging
+              {% elif discharge | float > 0.01 %}
+                Battery discharging
+              {% else %}
+                Battery idle
+              {% endif %}
+            secondary: >-
+              {% set charge = states('sensor.foxess_bat_charge_power') %}
+              {% set discharge = states('sensor.foxess_bat_discharge_power') %}
+              {% set soc = states('sensor.foxess_bat_soc') %}
+              {% if is_number(charge) and is_number(discharge) %}
+                Charge {{ charge | float | round(2) }} kW / discharge {{ discharge | float | round(2) }} kW
+              {% else %}
+                FoxESS charge/discharge sensor data unavailable
+              {% endif %}
+              {% if is_number(soc) %} / {{ soc | float | round(0) }}% SoC{% endif %}
+              / FoxESS does not report charge source
+            icon: >-
+              {% set charge = states('sensor.foxess_bat_charge_power') %}
+              {% set discharge = states('sensor.foxess_bat_discharge_power') %}
+              {% if not is_number(charge) or not is_number(discharge) %}
+                mdi:help-circle
+              {% elif charge | float > 0.01 and discharge | float > 0.01 %}
+                mdi:alert-circle
+              {% elif charge | float > 0.01 %}
+                mdi:battery-arrow-up
+              {% elif discharge | float > 0.01 %}
+                mdi:battery-arrow-down
+              {% else %}
+                mdi:battery
+              {% endif %}
+            icon_color: >-
+              {% set charge = states('sensor.foxess_bat_charge_power') %}
+              {% set discharge = states('sensor.foxess_bat_discharge_power') %}
+              {% if not is_number(charge) or not is_number(discharge) or (charge | float > 0.01 and discharge | float > 0.01) %}
+                red
+              {% elif charge | float > 0.01 %}
+                green
+              {% elif discharge | float > 0.01 %}
+                orange
+              {% else %}
+                blue
+              {% endif %}
+            tap_action:
+              action: more-info
+      - type: grid
         cards:
           - type: heading
             heading: Live power
@@ -165,8 +283,8 @@ views:
             icon: mdi:home-lightning-bolt
             color: blue
           - type: tile
-            entity: sensor.foxess_meter2_power
-            name: Grid flow
+            entity: sensor.foxess_grid_consumption_power
+            name: Grid import
             icon: mdi:transmission-tower
             color: cyan
           - type: tile
@@ -244,8 +362,8 @@ views:
                 name: Solar
               - entity: sensor.foxess_load_power
                 name: Home demand
-              - entity: sensor.foxess_meter2_power
-                name: Grid
+              - entity: sensor.foxess_grid_consumption_power
+                name: Grid import
               - entity: sensor.foxess_bat_charge_power
                 name: Battery charging
               - entity: sensor.foxess_bat_discharge_power

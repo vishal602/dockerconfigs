@@ -1,0 +1,63 @@
+services:
+  ph-intercept:
+    image: ghcr.io/m00grin/ph-intercept:latest
+    hostname: ph-intercept
+    container_name: ph-intercept
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+          cpus: "1"
+          pids: 20
+
+    environment:
+      # ---- Primary AdGuard Home ----
+      - BLOCKER_URL=${BLOCKER_URL}
+      - BLOCKER_USERNAME=${BLOCKER_USERNAME}
+      - BLOCKER_PASSWORD=${BLOCKER_PASSWORD}
+
+      # ---- Optional: second AdGuard Home (2-player mode) ----
+      - BLOCKER2_URL=${BLOCKER2_URL:-}
+      - BLOCKER2_USERNAME=${BLOCKER2_USERNAME:-}
+      - BLOCKER2_PASSWORD=${BLOCKER2_PASSWORD:-}
+
+      # ---- UI / behaviour ----
+      - RETURN_URL=${RETURN_URL:-}
+      - BG_MODE=${BG_MODE:-nebula}
+      - SKY_PRESET=${SKY_PRESET:-summer_triangle}
+      - BG_IMAGE=${BG_IMAGE:-}
+      - BLOCKER_VERIFY_SSL=${BLOCKER_VERIFY_SSL:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+
+      # ---- Optional privacy / filtering toggles ----
+      - IGNORE_DOMAINS=${IGNORE_DOMAINS:-}
+      - IGNORE_CLIENTS=${IGNORE_CLIENTS:-}
+      - READ_ONLY=${READ_ONLY:-}
+      - HIDE_CLIENT=${HIDE_CLIENT:-}
+      - HIDE_DOMAIN=${HIDE_DOMAIN:-}
+
+    volumes:
+      - bg_data:/app/static/bg
+      - data:/app/data
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - "no-new-privileges:true"
+
+    read_only: true
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    ports:
+      - "${PH_INTERCEPT_PORT:-4663}:4653"
+
+volumes:
+  data:
+  bg_data:
