@@ -71,6 +71,54 @@ views:
             name: Skyshade
             features:
               - type: light-brightness
+      - type: grid
+        cards:
+          - type: heading
+            heading: Around the home
+            heading_style: title
+          - type: tile
+            entity: sensor.water_heater_temperature
+            name: Water temperature
+            icon: mdi:thermometer-water
+            color: cyan
+          - type: tile
+            entity: sensor.speedtest_download
+            name: Download speed
+            icon: mdi:download-network
+            color: green
+          - type: tile
+            entity: sensor.speedtest_upload
+            name: Upload speed
+            icon: mdi:upload-network
+            color: blue
+          - type: tile
+            entity: sensor.speedtest_ping
+            name: Speedtest ping
+            icon: mdi:timer-outline
+            color: amber
+          - type: heading
+            heading: Now playing
+            heading_style: subtitle
+          - type: custom:mushroom-media-player-card
+            entity: media_player.family_room_display
+            name: Family room
+            use_media_info: true
+            show_volume_level: false
+            media_controls:
+              - play_pause
+              - previous
+              - next
+            volume_controls: []
+          - type: custom:mushroom-media-player-card
+            entity: media_player.android_tv_3
+            name: Android TV
+            use_media_info: true
+            show_volume_level: false
+            media_controls:
+              - play_pause
+              - previous
+              - next
+            volume_controls: []
 
   - title: Controls
     path: controls
@@ -121,6 +169,56 @@ views:
       - type: grid
         cards:
           - type: heading
+            heading: Network and access
+            heading_style: title
+          - type: custom:mushroom-template-card
+            entity: switch.adguard_home_protection
+            primary: AdGuard Primary
+            secondary: "{{ states(entity) | title }}"
+            icon: >-
+              {% if is_state(entity, 'on') %}
+                mdi:shield-check
+              {% else %}
+                mdi:shield-off
+              {% endif %}
+            icon_color: "{{ 'green' if is_state(entity, 'on') else 'red' }}"
+            tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+          - type: custom:mushroom-template-card
+            entity: switch.adguard_home_protection_2
+            primary: AdGuard Secondary
+            secondary: "{{ states(entity) | title }}"
+            icon: >-
+              {% if is_state(entity, 'on') %}
+                mdi:shield-check
+              {% else %}
+                mdi:shield-off
+              {% endif %}
+            icon_color: "{{ 'green' if is_state(entity, 'on') else 'red' }}"
+            tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+          - type: custom:mushroom-template-card
+            entity: switch.1_433_switch_1
+            primary: Garage Door
+            secondary: "{{ states(entity) | title }}"
+            icon: >-
+              {% if is_state(entity, 'on') %}
+                mdi:garage-open
+              {% else %}
+                mdi:garage
+              {% endif %}
+            icon_color: "{{ 'amber' if is_state(entity, 'on') else 'blue' }}"
+            tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+      - type: grid
+        cards:
+          - type: heading
             heading: Lounge scenes
             heading_style: title
           - type: button
@@ -153,60 +251,133 @@ views:
         column_span: 3
         cards:
           - type: heading
-            heading: Live Power Flow
+            heading: Home Energy Map
             heading_style: title
-          - type: custom:gosungrow-energy-flow-card-v2
-            entities:
-              solar_power: sensor.foxess_solar_power
-              load_power: sensor.foxess_load_power
-              grid_power: sensor.foxess_grid_consumption_power
-              battery_power: sensor.foxess_inverter_bat_power
-              battery_soc: sensor.foxess_bat_soc
-              pv_to_grid_power: sensor.foxess_feedin_power
-            labels:
-              source_metric_grid_power: Grid import
-              source_metric_load_power: Home consumption
-              source_metric_pv_power: Solar generation
-              battery_status_unavailable: See battery status below
-            source_policy:
-              mapping_id: home-hub-foxess-live-flow
-              metrics:
-                grid_power:
-                  display_decision: normal
-                  entity_id: sensor.foxess_grid_consumption_power
-                  reason: Verified FoxESS grid-import power sensor
-                  selection_origin: manual
-                  verification: verified
-                load_power:
-                  display_decision: normal
-                  entity_id: sensor.foxess_load_power
-                  reason: Verified FoxESS home-load power sensor
-                  selection_origin: manual
-                  verification: verified
-                pv_power:
-                  display_decision: normal
-                  entity_id: sensor.foxess_solar_power
-                  reason: Verified FoxESS solar power sensor
-                  selection_origin: manual
-                  verification: verified
-                battery_power:
-                  display_decision: normal
-                  entity_id: sensor.foxess_inverter_bat_power
-                  reason: Verified signed FoxESS battery power sensor
-                  selection_origin: manual
-                  verification: verified
-                p13141:
-                  display_decision: normal
-                  entity_id: sensor.foxess_bat_soc
-                  reason: Verified FoxESS battery state-of-charge sensor
-                  selection_origin: manual
-                  verification: verified
-                pv_to_grid_power:
-                  display_decision: normal
-                  entity_id: sensor.foxess_feedin_power
-                  reason: Verified FoxESS feed-in power sensor
-                  selection_origin: manual
-                  verification: verified
+          - type: picture-elements
+            image: /local/home-hub-energy-map.svg?v=2
+            grid_options:
+              columns: full
+            elements:
+              - type: state-label
+                entity: sensor.foxess_solar_power
+                name: true
+                style:
+                  left: 20%
+                  top: 61%
+                  color: "#fbbf24"
+                  font-size: 14px
+                  font-weight: 700
+                  text-shadow: 0 1px 5px rgba(0,0,0,0.9)
+              - type: state-label
+                entity: sensor.foxess_grid_consumption_power
+                name: true
+                style:
+                  left: 93%
+                  top: 31%
+                  color: "#93c5fd"
+                  font-size: 12px
+                  font-weight: 700
+                  text-shadow: 0 1px 5px rgba(0,0,0,0.9)
+              - type: state-label
+                entity: sensor.foxess_load_power
+                name: true
+                style:
+                  left: 50%
+                  top: 87%
+                  color: "#5eead4"
+                  font-size: 14px
+                  font-weight: 700
+                  text-shadow: 0 1px 5px rgba(0,0,0,0.9)
+              - type: state-label
+                entity: sensor.foxess_inverter_bat_power
+                name: true
+                style:
+                  left: 93%
+                  top: 75%
+                  color: "#f0abfc"
+                  font-size: 12px
+                  font-weight: 700
+                  text-shadow: 0 1px 5px rgba(0,0,0,0.9)
+              - type: state-label
+                entity: sensor.foxess_bat_soc
+                name: true
+                style:
+                  left: 93%
+                  top: 82%
+                  color: "#f5d0fe"
+                  font-size: 11px
+                  font-weight: 600
+                  text-shadow: 0 1px 5px rgba(0,0,0,0.9)
+              - type: conditional
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.foxess_solar_power
+                    above: 0.01
+                elements:
+                  - type: icon
+                    icon: mdi:arrow-right-bold
+                    style:
+                      left: 35%
+                      top: 51%
+                      color: "#fbbf24"
+                      width: 24px
+                      filter: drop-shadow(0 0 6px #fbbf24)
+              - type: conditional
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.foxess_grid_consumption_power
+                    above: 0.01
+                elements:
+                  - type: icon
+                    icon: mdi:arrow-left-bold
+                    style:
+                      left: 65%
+                      top: 51%
+                      color: "#93c5fd"
+                      width: 24px
+                      filter: drop-shadow(0 0 6px #93c5fd)
+              - type: conditional
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.foxess_feedin_power
+                    above: 0.01
+                elements:
+                  - type: icon
+                    icon: mdi:arrow-right-bold
+                    style:
+                      left: 65%
+                      top: 51%
+                      color: "#93c5fd"
+                      width: 24px
+                      filter: drop-shadow(0 0 6px #93c5fd)
+              - type: conditional
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.foxess_bat_charge_power
+                    above: 0.01
+                elements:
+                  - type: icon
+                    icon: mdi:arrow-right-bold
+                    style:
+                      left: 65%
+                      top: 70%
+                      color: "#f0abfc"
+                      width: 24px
+                      filter: drop-shadow(0 0 6px #f0abfc)
+              - type: conditional
+                conditions:
+                  - condition: numeric_state
+                    entity: sensor.foxess_bat_discharge_power
+                    above: 0.01
+                elements:
+                  - type: icon
+                    icon: mdi:arrow-left-bold
+                    style:
+                      left: 65%
+                      top: 70%
+                      color: "#f0abfc"
+                      width: 24px
+                      filter: drop-shadow(0 0 6px #f0abfc)
       - type: grid
         cards:
           - type: heading

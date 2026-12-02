@@ -3,8 +3,12 @@ Home Hub Midnight:
   accent-color: "#72d9d0"
   primary-background-color: "#0b1020"
   secondary-background-color: "#10192b"
-  card-background-color: "#131f33"
-  ha-card-background: "#131f33"
+  lovelace-background: >-
+    radial-gradient(circle at 12% 0%, rgba(114, 217, 208, 0.12), transparent 34%),
+    radial-gradient(circle at 92% 9%, rgba(138, 168, 255, 0.14), transparent 32%),
+    linear-gradient(145deg, #090e1b 0%, #101a2d 54%, #0b1020 100%)
+  card-background-color: "rgba(19, 31, 51, 0.88)"
+  ha-card-background: "rgba(19, 31, 51, 0.88)"
   primary-text-color: "#eef3ff"
   secondary-text-color: "#a6b4cb"
   disabled-text-color: "#75829a"
