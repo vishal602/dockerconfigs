@@ -552,8 +552,8 @@ views:
             heading: Live cameras
             heading_style: title
           - type: picture-glance
-            title: Garage Front
-            camera_image: camera.alfresco
+            title: Garage Back
+            camera_image: camera.garage_back
             camera_view: auto
             fit_mode: cover
             entities: []
@@ -563,17 +563,7 @@ views:
               action: none
           - type: picture-glance
             title: Front Right
-            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_201
-            camera_view: auto
-            fit_mode: cover
-            entities: []
-            tap_action:
-              action: more-info
-            hold_action:
-              action: none
-          - type: picture-glance
-            title: Garage Back
-            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_101
+            camera_image: camera.front_right
             camera_view: auto
             fit_mode: cover
             entities: []
@@ -583,7 +573,17 @@ views:
               action: none
           - type: picture-glance
             title: Right Side
-            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_301
+            camera_image: camera.right_side
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Garage Front
+            camera_image: camera.garage_front
             camera_view: auto
             fit_mode: cover
             entities: []
@@ -593,7 +593,7 @@ views:
               action: none
           - type: picture-glance
             title: Backyard
-            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_601
+            camera_image: camera.backyard
             camera_view: auto
             fit_mode: cover
             entities: []
@@ -603,7 +603,27 @@ views:
               action: none
           - type: picture-glance
             title: Alfresco
-            camera_image: camera.nvr_108mh_c_8p0820201011ccrre93348510wcvu_501
+            camera_image: camera.alfresco_2
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Camera 7
+            camera_image: camera.ipcamera_07
+            camera_view: auto
+            fit_mode: cover
+            entities: []
+            tap_action:
+              action: more-info
+            hold_action:
+              action: none
+          - type: picture-glance
+            title: Camera 8
+            camera_image: camera.ipcamera_08
             camera_view: auto
             fit_mode: cover
             entities: []
@@ -616,9 +636,7 @@ views:
             camera_image: camera.garage_cam
             camera_view: auto
             fit_mode: cover
-            entities:
-              - entity: camera.garage_cam
-            image_entity: person.admin
+            entities: []
             tap_action:
               action: more-info
             hold_action:
@@ -628,7 +646,6 @@ views:
             camera_image: camera.living_room_cam
             camera_view: auto
             fit_mode: cover
-            entity: camera.living_room_cam
             entities: []
             tap_action:
               action: more-info
