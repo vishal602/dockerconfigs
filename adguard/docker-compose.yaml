@@ -44,7 +44,7 @@ services:
     # Optional: Add this if you want to ensure proper hostname
 networks:
   adguard_internal:
-    external: true
+    # external: true
     name: "adguard_internal"
   vlan1:
     external: true
